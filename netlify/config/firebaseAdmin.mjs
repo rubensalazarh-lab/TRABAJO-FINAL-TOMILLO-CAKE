@@ -1,7 +1,7 @@
-
 import {
   initializeApp,
   applicationDefault,
+  cert,
   getApps,
   getApp,
 } from "firebase-admin/app";
@@ -15,6 +15,9 @@ const projectId = process.env.FIREBASE_PROJECT_ID;
 const serviceAccountId =
   process.env.FIREBASE_SERVICE_ACCOUNT_ID;
 
+const serviceAccountJson =
+  process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+
 if (!projectId) {
   throw new Error("FIREBASE_PROJECT_ID no configurado.");
 }
@@ -25,10 +28,14 @@ if (!serviceAccountId) {
   );
 }
 
+const credential = serviceAccountJson
+  ? cert(JSON.parse(serviceAccountJson))
+  : applicationDefault();
+
 const app = getApps().length
   ? getApp()
   : initializeApp({
-      credential: applicationDefault(),
+      credential,
       projectId,
       serviceAccountId,
     });
