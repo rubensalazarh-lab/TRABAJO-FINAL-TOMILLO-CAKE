@@ -1,0 +1,344 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--borde-tarjeta);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--fondo-tarjeta);
+  color: var(--texto-principal);
+  color-scheme: light;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+  overflow-y: auto;
+}
+
+.modal[open] {
+  animation: aparecer 0.2s ease;
+}
+
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.contenido {
+  position: relative;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.botonCerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--verde-oscuro);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+
+.botonCerrar:hover {
+  background-color: #e5ebdf;
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  object-fit: contain;
+}
+
+.titulo {
+  margin: 0;
+  color: var(--verde-oscuro);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.descripcion {
+  margin: 0;
+  color: #687466;
+  font-size: 14px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+}
+
+.campoCompleto {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  color: var(--verde-oscuro);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.campo > input,
+.campo select,
+.entradaPassword {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--borde-tarjeta);
+  border-radius: var(--radio-boton);
+  background-color: #ffffff;
+  color: var(--texto-principal);
+  font-family: inherit;
+  font-size: 16px;
+  transition:
+    border-color var(--transicion),
+    box-shadow var(--transicion),
+    background-color var(--transicion);
+}
+
+.campo > input:focus,
+.campo select:focus,
+.entradaPassword:focus-within {
+  outline: none;
+  border-color: var(--verde-principal);
+  box-shadow: 0 0 0 2px rgba(71, 107, 69, 0.15);
+}
+
+.campo input::placeholder {
+  color: #999999;
+}
+
+.campo select:disabled,
+.campo > input:disabled {
+  background-color: #edf0eb;
+  color: var(--texto-deshabilitado);
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.entradaPassword {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.entradaPassword input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  box-sizing: border-box;
+  background-color: transparent;
+  color: var(--texto-principal);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.botonPassword {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 6px;
+  border: none;
+  border-radius: 5px;
+  background-color: transparent;
+  color: var(--verde-principal);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.ayuda {
+  color: #687466;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.campoInvalido > input,
+.campoInvalido select,
+.campoInvalido .entradaPassword {
+  border-color: var(--rojo-eliminar);
+  background-color: var(--fondo-confirmacion);
+}
+
+.campoInvalido > input:focus,
+.campoInvalido select:focus,
+.campoInvalido .entradaPassword:focus-within {
+  border-color: var(--rojo-eliminar);
+  box-shadow: 0 0 0 2px rgba(165, 42, 42, 0.12);
+}
+
+.errorCampo {
+  display: block;
+  color: var(--rojo-eliminar);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.botonRegistrar,
+.botonVolver {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: var(--radio-boton);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+.botonRegistrar {
+  border: 1px solid var(--verde-principal);
+  background-color: var(--verde-principal);
+  color: #ffffff;
+}
+
+.botonRegistrar:not(:disabled):hover {
+  background-color: var(--verde-oscuro);
+}
+
+.botonVolver {
+  border: 1px solid var(--borde-cancelar);
+  background-color: var(--fondo-cancelar);
+  color: var(--texto-principal);
+}
+
+.botonVolver:hover {
+  background-color: var(--fondo-cancelar-hover);
+}
+
+.botonRegistrar:disabled {
+  border-color: var(--gris-deshabilitado);
+  background-color: var(--gris-deshabilitado);
+  color: var(--texto-deshabilitado);
+  box-shadow: var(--sombra-deshabilitado);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.botonRegistrar:focus-visible,
+.botonVolver:focus-visible,
+.botonCerrar:focus-visible,
+.botonPassword:focus-visible {
+  outline: 2px solid var(--verde-principal);
+  outline-offset: 3px;
+}
+
+.informacion {
+  padding: 12px;
+  margin: 0;
+  border: 1px solid var(--verde-activo);
+  border-radius: var(--radio-boton);
+  background-color: #edf3e9;
+  color: var(--verde-oscuro);
+  font-size: 13px;
+  text-align: left;
+}
+
+.error {
+  padding: 12px;
+  margin: 0;
+  border: 1px solid var(--rojo-eliminar);
+  border-radius: var(--radio-boton);
+  background-color: var(--fondo-confirmacion);
+  color: var(--rojo-eliminar);
+  font-size: 13px;
+  text-align: left;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .campos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .contenido {
+    padding: 24px 20px;
+  }
+
+  .logo {
+    max-width: 160px;
+  }
+
+  .titulo {
+    font-size: 22px;
+  }
+
+  .formulario {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal[open] {
+    animation: none;
+  }
+}

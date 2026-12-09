@@ -1,3 +1,5 @@
+/* Sección de productos */
+
 .productos-seccion {
   width: 100%;
   max-width: 1200px;
@@ -8,33 +10,39 @@
 
 .productos-seccion h2 {
   text-align: center;
-  color: #476b45;
+  color: var(--verde-principal);
   font-size: 30px;
   margin-bottom: 15px;
 }
 
 .productos-introduccion {
   text-align: center;
-  color: #354b35;
+  color: var(--verde-oscuro);
   margin-bottom: 35px;
 }
+
+/* Distribución de las tarjetas */
 
 .lista-productos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: 25px;
 }
 
+/* Tarjeta del producto */
+
 .producto-item {
+  position: relative;
   min-width: 0;
-  background-color: #ffffff;
-  border: 1px solid #e4ddcf;
-  border-radius: 15px;
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-tarjeta);
+  border-radius: var(--radio-tarjeta);
   overflow: hidden;
   text-align: center;
   padding-bottom: 20px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease;
+  box-shadow: var(--sombra-tarjeta);
+  transition: transform var(--transicion);
 }
 
 .producto-item:hover {
@@ -47,19 +55,19 @@
   height: 250px;
   object-fit: contain;
   object-position: center;
-  background-color: #fffaf5;
+  background-color: var(--fondo-tarjeta);
   padding: 10px;
   box-sizing: border-box;
 }
 
 .producto-item h3 {
-  color: #354b35;
+  color: var(--verde-oscuro);
   font-size: 19px;
   margin: 18px 10px 10px;
 }
 
 .producto-precio {
-  color: #7d5c42;
+  color: var(--color-precio);
   font-weight: bold;
   margin: 0 10px;
 }
@@ -71,7 +79,7 @@
 }
 
 .producto-enlace:hover h3 {
-  color: #476b45;
+  color: var(--verde-seleccion);
   text-decoration: underline;
 }
 
@@ -101,10 +109,11 @@
   font-weight: bold;
 }
 
-/* Controles dentro del carrito */
+/* Controles de cantidad */
 
 .producto-controles {
   padding: 10px 15px 0;
+  box-sizing: border-box;
 }
 
 .producto-selector {
@@ -115,38 +124,178 @@
   margin: 10px 0;
 }
 
+/* Botones habilitados */
+
 .producto-selector button {
-  width: 38px;
-  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tamano-boton-cantidad);
+  height: var(--tamano-boton-cantidad);
+  padding: 0;
   border: none;
-  border-radius: 8px;
-  background-color: #476b45;
-  color: #ffffff;
+  border-radius: var(--radio-boton);
+  background-color: var(--verde-activo);
+  color: var(--texto-boton);
   font-size: 22px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+
+  transition:
+    background-color var(--transicion),
+    color var(--transicion),
+    transform 0.15s ease;
 }
 
-.producto-selector button:hover:not(:disabled) {
-  background-color: #354b35;
+/* Botones seleccionados */
+
+.producto-selector button:hover:not(:disabled),
+.producto-selector button:focus-visible:not(:disabled),
+.producto-selector button:active:not(:disabled) {
+  background-color: var(--verde-seleccion);
+  color: var(--texto-seleccion);
 }
+
+/* Efecto al pulsar */
+
+.producto-selector button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Botones deshabilitados */
 
 .producto-selector button:disabled {
-  opacity: 0.4;
+  background-color: var(--gris-deshabilitado);
+  color: var(--texto-deshabilitado);
+  box-shadow: var(--sombra-deshabilitado);
+  opacity: 1;
   cursor: not-allowed;
 }
+
+/* Cantidad de unidades */
 
 .producto-selector span {
   min-width: 25px;
   font-size: 20px;
   font-weight: bold;
+  color: var(--verde-oscuro);
   text-align: center;
 }
 
+/* Subtotal */
+
 .producto-subtotal {
   margin-top: 15px;
-  color: #354b35;
+  color: var(--verde-oscuro);
   font-weight: bold;
+}
+
+/* Botón eliminar */
+
+.producto-eliminar {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border: 1px solid var(--rojo-eliminar);
+  border-radius: var(--radio-boton);
+  background-color: transparent;
+  color: var(--rojo-eliminar);
+  font-size: 14px;
+  cursor: pointer;
+
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+.producto-eliminar:hover:not(:disabled) {
+  background-color: var(--rojo-eliminar);
+  color: var(--texto-seleccion);
+}
+
+/* Confirmación dentro de la tarjeta */
+
+.producto-confirmacion {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 15px auto 0;
+  padding: 15px;
+  border: 1px solid var(--rojo-eliminar);
+  border-radius: var(--radio-boton);
+  background-color: var(--fondo-confirmacion);
+  color: var(--texto-principal);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.producto-confirmacion h4 {
+  margin: 0 0 12px;
+  color: var(--rojo-eliminar);
+  font-size: 16px;
+}
+
+.producto-confirmacion p {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto-principal);
+}
+
+/* Acciones de confirmación */
+
+.producto-confirmacion-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.producto-cancelar,
+.producto-confirmar {
+  flex: 1 1 100px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--radio-boton);
+  font-size: 14px;
+  cursor: pointer;
+
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+/* Cancelar eliminación */
+
+.producto-cancelar {
+  border: 1px solid var(--borde-cancelar);
+  background-color: var(--fondo-cancelar);
+  color: var(--texto-principal);
+}
+
+.producto-cancelar:hover {
+  background-color: var(--fondo-cancelar-hover);
+}
+
+/* Confirmar eliminación */
+
+.producto-confirmar {
+  border: 1px solid var(--rojo-eliminar);
+  background-color: var(--rojo-eliminar);
+  color: var(--texto-seleccion);
+}
+
+.producto-confirmar:hover {
+  background-color: var(--rojo-seleccion);
+}
+
+/* Accesibilidad de los controles */
+
+.producto-selector button:focus-visible,
+.producto-eliminar:focus-visible,
+.producto-cancelar:focus-visible,
+.producto-confirmar:focus-visible {
+  outline: 2px solid var(--verde-principal);
+  outline-offset: 3px;
 }
 
 /* Resumen del carrito */
@@ -155,14 +304,14 @@
   max-width: 500px;
   margin: 40px auto 0;
   padding: 25px;
-  border: 1px solid #e4ddcf;
-  border-radius: 15px;
-  background-color: #fffaf5;
+  border: 1px solid var(--borde-tarjeta);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--fondo-tarjeta);
   text-align: center;
 }
 
 .carrito-resumen h3 {
-  color: #476b45;
+  color: var(--verde-principal);
   margin-top: 0;
 }
 
@@ -170,29 +319,32 @@
   line-height: 1.7;
 }
 
-.carrito-aviso {
-  color: #7d5c42;
-  font-size: 14px;
-}
-
 .carrito-vacio {
   text-align: center;
   padding: 30px 15px;
 }
 
+/* Enlace para regresar al catálogo */
+
 .carrito-enlace {
   display: inline-block;
   margin-top: 15px;
   padding: 12px 20px;
-  background-color: #476b45;
-  color: #ffffff;
+  background-color: var(--verde-activo);
+  color: var(--texto-boton);
   text-decoration: none;
-  border-radius: 8px;
-  transition: background-color 0.3s ease;
+  border-radius: var(--radio-boton);
+
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
 }
 
-.carrito-enlace:hover {
-  background-color: #354b35;
+.carrito-enlace:hover,
+.carrito-enlace:focus-visible,
+.carrito-enlace:active {
+  background-color: var(--verde-seleccion);
+  color: var(--texto-seleccion);
 }
 
 /* Adaptación a pantallas */
@@ -210,5 +362,9 @@
 
   .productos-seccion {
     padding: 25px 15px;
+  }
+
+  .producto-confirmacion {
+    padding: 12px;
   }
 }

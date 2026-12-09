@@ -1,0 +1,55 @@
+:root {
+  /* Identidad visual de Tomillo Cake */
+
+  --verde-principal: #476b45;
+  --verde-oscuro: #354b35;
+
+  /* Estados de los botones */
+
+  --verde-activo: #91ac89;
+  --verde-seleccion: #5e805a;
+  --gris-deshabilitado: #c5cdc2;
+
+  /* Colores de texto */
+
+  --texto-boton: #263b26;
+  --texto-seleccion: #ffffff;
+  --texto-deshabilitado: #687466;
+  --texto-principal: #333333;
+  --color-precio: #7d5c42;
+
+  /* Fondos y bordes */
+
+  --fondo-tarjeta: #fffaf5;
+  --borde-tarjeta: #e4ddcf;
+
+  /* Eliminación y confirmación */
+
+  --rojo-eliminar: #a52a2a;
+  --rojo-seleccion: #801f1f;
+  --fondo-confirmacion: #fff3f3;
+
+  /* Botón cancelar */
+
+  --borde-cancelar: #777777;
+  --fondo-cancelar: #ffffff;
+  --fondo-cancelar-hover: #eeeeee;
+
+  /* Dimensiones de los controles */
+
+  --tamano-boton-cantidad: 38px;
+  --radio-boton: 8px;
+  --radio-tarjeta: 15px;
+
+  /* Sombras */
+
+  --sombra-tarjeta:
+    0 4px 12px rgba(0, 0, 0, 0.08);
+
+  --sombra-deshabilitado:
+    inset 0 2px 4px rgba(53, 75, 53, 0.15);
+
+  /* Transiciones */
+
+  --transicion: 0.3s ease;
+}

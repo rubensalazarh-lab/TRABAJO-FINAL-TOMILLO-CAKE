@@ -1,0 +1,6 @@
+allowBuilds:
+  '@firebase/util': true
+  esbuild: true
+  netlify-cli: true
+  protobufjs: true
+  unix-dgram: true

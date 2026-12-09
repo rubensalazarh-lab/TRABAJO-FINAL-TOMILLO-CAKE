@@ -24,3 +24,10 @@ dist-ssr
 *.sw?
 .env
 .env.*
+# Local Netlify folder
+.netlify
+
+README.pruebas.md
+
+/scripts/inicializarUsuariosPrueba.mjs
+/scripts/regularizarRegistroPrueba.mjs

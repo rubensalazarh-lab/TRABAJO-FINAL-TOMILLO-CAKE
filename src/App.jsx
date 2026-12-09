@@ -1,13 +1,18 @@
 import { BrowserRouter } from "react-router-dom";
-import { CartProvider } from "./context/CartContext";
+
+import { AuthProvider } from "./context/AuthProvider";
+import { CartProvider } from "./context/CartProvider";
+
 import Layout from "./Components/layouts/Layout";
 
 function App() {
   return (
     <BrowserRouter>
-      <CartProvider>
-        <Layout />
-      </CartProvider>
+      <AuthProvider>
+        <CartProvider>
+          <Layout />
+        </CartProvider>
+      </AuthProvider>
     </BrowserRouter>
   );
 }
