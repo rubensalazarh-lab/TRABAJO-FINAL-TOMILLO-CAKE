@@ -549,6 +549,12 @@ async function registrarPersona(persona, cuenta) {
 }
 
 export async function handler(event) {
+  if (process.env.NETLIFY_DEV !== "true") {
+    return responder(503, {
+      error: "El registro no se encuentra habilitado temporalmente."
+    });
+  }
+
   if (event.httpMethod !== "POST") {
     return responder(405, {
       error: "Método no permitido.",
