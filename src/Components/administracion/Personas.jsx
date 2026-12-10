@@ -10,6 +10,9 @@ import {
 import CodigoPersona from "../buscadores/CodigoPersona";
 import BuscadorPersonas from "../buscadores/BuscadorPersonas";
 import ModalRegistro from "../ModalRegistro";
+import ModalGestionPersona from "./ModalGestionPersona";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
 
 import {
   buscarPersonas,
@@ -51,9 +54,9 @@ function mostrarValor(persona, campo) {
 
   if (campo === "estado") {
     return valor === 0
-      ? "Vigente"
+      ? "ACTIVO"
       : valor === 1
-        ? "Baja"
+        ? "BAJA"
         : valor;
   }
 
@@ -84,7 +87,7 @@ function CeldaPersona({ persona, campo }) {
   );
 }
 
-function ReportePersonas({ personas }) {
+function ReportePersonas({ personas, onIr }) {
   const [pagina, setPagina] = useState(1);
 
   const totalPaginas = Math.ceil(
@@ -107,6 +110,7 @@ function ReportePersonas({ personas }) {
         >
           <thead>
             <tr>
+              <th scope="col" className={styles.columnaABM}>ABM</th>
               {columnas.map(([campo, titulo]) => (
                 <th key={campo}>{titulo}</th>
               ))}
@@ -116,6 +120,16 @@ function ReportePersonas({ personas }) {
           <tbody>
             {registros.map((persona) => (
               <tr key={persona.codigo_per}>
+                <td className={styles.columnaABM}>
+                  <button
+                    type="button"
+                    className={styles.botonIr}
+                    onClick={() => onIr(persona)}
+                    aria-label={`IR al ABM de la persona ${persona.codigo_per}`}
+                  >
+                    IR
+                  </button>
+                </td>
                 {columnas.map(([campo]) => (
                   <CeldaPersona key={campo} persona={persona} campo={campo} />
                 ))}
@@ -177,6 +191,27 @@ function ReportePersonas({ personas }) {
 }
 
 function Personas() {
+  const { perfil, autenticado, cargando: cargandoSesion } = useContext(AuthContext);
+
+  const [personaABM, setPersonaABM] = useState(null);
+
+  function accederABM(persona) {
+    const rolUsuario = perfil?.codigo_rol;
+    const rolRegistro = persona.codigo_rol;
+
+    if (
+      !autenticado || cargandoSesion ||
+      ![0, 1, 2].includes(rolUsuario) ||
+      ![0, 1, 2, 3].includes(rolRegistro) ||
+      rolUsuario > rolRegistro
+    ) {
+      window.alert("No tiene permisos para accionar sobre el ABM de este registro");
+      return;
+    }
+
+    setPersonaABM(persona);
+  }
+
   const [codigo, setCodigo] = useState("");
   const [codigos, setCodigos] = useState([]);
   const [resultados, setResultados] = useState([]);
@@ -371,6 +406,7 @@ function Personas() {
         <ReportePersonas
           key={versionReporte}
           personas={resultados}
+          onIr={accederABM}
         />
       )}
 
@@ -384,6 +420,16 @@ function Personas() {
         />
       )}
 
+      {personaABM && autenticado && !cargandoSesion &&
+        [0, 1, 2].includes(perfil?.codigo_rol) &&
+        [0, 1, 2, 3].includes(personaABM.codigo_rol) &&
+        perfil.codigo_rol <= personaABM.codigo_rol && (
+          <ModalGestionPersona
+            persona={personaABM}
+            onCerrar={() => setPersonaABM(null)}
+          />
+      )}
+
       {registroAbierto && (
         <ModalRegistro
           onCerrar={() => setRegistroAbierto(false)}
@@ -395,3 +441,6 @@ function Personas() {
 }
 
 export default Personas;
+
+
+

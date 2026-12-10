@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 
 import {
   FaUser,
+  FaEnvelope,
   FaLock,
   FaEye,
   FaEyeSlash,
@@ -51,6 +52,7 @@ function FormularioLogin({ onCerrar, onRegistrar }) {
     iniciarSesion,
   } = useAuth();
 
+  const [mail, setMail] = useState("");
   const [alias, setAlias] = useState("");
   const [password, setPassword] = useState("");
 
@@ -65,7 +67,7 @@ function FormularioLogin({ onCerrar, onRegistrar }) {
   const [enviando, setEnviando] = useState(false);
 
   const dialogRef = useRef(null);
-  const aliasRef = useRef(null);
+  const mailRef = useRef(null);
 
   const procesando = cargando || enviando;
 
@@ -74,7 +76,7 @@ function FormularioLogin({ onCerrar, onRegistrar }) {
 
     dialog.showModal();
 
-    aliasRef.current?.focus();
+    mailRef.current?.focus();
 
     return () => {
       if (dialog.open) {
@@ -116,9 +118,9 @@ function FormularioLogin({ onCerrar, onRegistrar }) {
     setMensajeError("");
     setIntentoRealizado(true);
 
-    if (!alias.trim() || !password) {
+    if (!mail.trim() || !alias.trim() || !password) {
       setMensajeError(
-        "Debe ingresar su alias y contraseña."
+        "Debe ingresar su correo, alias y contraseña."
       );
 
       return;
@@ -127,7 +129,11 @@ function FormularioLogin({ onCerrar, onRegistrar }) {
     setEnviando(true);
 
     try {
-      await iniciarSesion(alias.trim(), password);
+      await iniciarSesion(
+        mail.trim(),
+        alias.trim(),
+        password
+      );
     } catch (errorLogin) {
       setMensajeError(errorLogin.message);
     } finally {
@@ -176,7 +182,7 @@ function FormularioLogin({ onCerrar, onRegistrar }) {
           </h2>
 
           <p className={styles.descripcion}>
-            Ingresá tu alias y contraseña.
+            Ingresá tu correo, alias y contraseña.
           </p>
         </div>
 
@@ -186,6 +192,34 @@ function FormularioLogin({ onCerrar, onRegistrar }) {
           aria-busy={procesando}
         >
           <div className={styles.campo}>
+            <label htmlFor="login-mail">
+              Correo electrónico
+            </label>
+
+            <div className={styles.entrada}>
+              <FaEnvelope className={styles.iconoCampo} />
+
+              <input
+                ref={mailRef}
+                id="login-mail"
+                name="mail"
+                type="email"
+                value={mail}
+                onChange={(evento) =>
+                  setMail(evento.target.value)
+                }
+                placeholder="Ingresá tu correo electrónico"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                maxLength={254}
+                disabled={procesando}
+                required
+              />
+            </div>
+          </div>
+
+          <div className={styles.campo}>
             <label htmlFor="login-alias">
               Alias
             </label>
@@ -194,7 +228,6 @@ function FormularioLogin({ onCerrar, onRegistrar }) {
               <FaUser className={styles.iconoCampo} />
 
               <input
-                ref={aliasRef}
                 id="login-alias"
                 name="alias"
                 type="text"

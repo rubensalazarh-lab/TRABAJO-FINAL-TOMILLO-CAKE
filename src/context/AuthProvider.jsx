@@ -71,7 +71,7 @@ export function AuthProvider({ children }) {
             } catch {
               if (vigente()) {
                 setError(
-                  "No fue posible cerrar la sesion invalida."
+                  "No fue posible cerrar la sesión inválida."
                 );
               }
             }
@@ -91,12 +91,16 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  async function iniciarSesion(alias, password) {
+  async function iniciarSesion(mail, alias, password) {
     setCargando(true);
     setError(null);
 
     try {
-      await iniciarSesionServicio(alias, password);
+      await iniciarSesionServicio(
+        mail,
+        alias,
+        password
+      );
     } catch (errorLogin) {
       setError(errorLogin.message);
       setCargando(false);

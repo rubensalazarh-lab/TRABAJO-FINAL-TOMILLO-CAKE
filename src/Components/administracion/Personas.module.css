@@ -1,4 +1,3 @@
-
 .personas {
   width: 100%;
   min-width: 0;
@@ -205,4 +204,35 @@
   .acciones button {
     flex: 1;
   }
+}
+
+.tabla .columnaABM {
+  width: 1%;
+  min-width: 48px;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.botonIr {
+  min-width: 42px;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid var(--verde-principal);
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: var(--verde-principal);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+.botonIr:hover {
+  background-color: #edf3e9;
+}
+
+.botonIr:focus-visible {
+  outline: 2px solid var(--verde-principal);
+  outline-offset: 2px;
 }

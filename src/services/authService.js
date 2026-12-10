@@ -5,7 +5,11 @@ import {
 
 import { auth } from "../config/firebase";
 
-export async function iniciarSesion(alias, password) {
+export async function iniciarSesion(
+  mail,
+  alias,
+  password
+) {
   const respuesta = await fetch(
     "/.netlify/functions/login",
     {
@@ -14,17 +18,22 @@ export async function iniciarSesion(alias, password) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
+        mail,
         alias,
         password,
       }),
     }
   );
 
-  const datos = await respuesta.json();
+  const datos = await respuesta.json().catch(() => {
+    throw new Error(
+      "El servidor no devolvió una respuesta válida."
+    );
+  });
 
   if (!respuesta.ok) {
     throw new Error(
-      datos.error || "No fue posible iniciar sesion."
+      datos.error || "No fue posible iniciar sesión."
     );
   }
 
@@ -57,11 +66,15 @@ export async function obtenerPerfilSesion(usuario) {
     }
   );
 
-  const datos = await respuesta.json();
+  const datos = await respuesta.json().catch(() => {
+    throw new Error(
+      "El servidor no devolvió una respuesta válida."
+    );
+  });
 
   if (!respuesta.ok) {
     const error = new Error(
-      datos.error || "No fue posible recuperar la sesion."
+      datos.error || "No fue posible recuperar la sesión."
     );
 
     error.status = respuesta.status;

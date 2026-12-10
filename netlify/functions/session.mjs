@@ -13,14 +13,14 @@ function responder(statusCode, contenido) {
 
 function accesoDenegado() {
   return responder(401, {
-    error: "Sesion invalida o perfil no habilitado.",
+    error: "Sesión inválida o perfil no habilitado.",
   });
 }
 
 export async function handler(event) {
   if (event.httpMethod !== "GET") {
     return responder(405, {
-      error: "Metodo no permitido.",
+      error: "Método no permitido.",
     });
   }
 
@@ -42,7 +42,10 @@ export async function handler(event) {
   let credencial;
 
   try {
-    credencial = await adminAuth.verifyIdToken(token, true);
+    credencial = await adminAuth.verifyIdToken(
+      token,
+      true
+    );
   } catch (error) {
     const erroresSesion = [
       "auth/id-token-expired",
@@ -57,43 +60,67 @@ export async function handler(event) {
       return accesoDenegado();
     }
 
-    console.error("Error verificando sesion:", error.code || error.name);
+    console.error(
+      "Error verificando sesión:",
+      error.code || error.name
+    );
 
     return responder(500, {
-      error: "No fue posible verificar la sesion.",
+      error: "No fue posible verificar la sesión.",
     });
   }
 
   try {
     const codigoPer = credencial.codigo_per;
 
-    if (!Number.isSafeInteger(codigoPer) || codigoPer < 1) {
+    const codigoPerfil = credencial.codigo_perfil;
+
+    if (
+      ![codigoPer, codigoPerfil].every(
+        (numero) =>
+          Number.isSafeInteger(numero) && numero > 0
+      )
+    ) {
       return accesoDenegado();
     }
 
-    const personaDoc = await db
-      .collection("persona_tcake")
-      .doc(String(codigoPer))
-      .get();
+    const [personaDoc, perfilDoc] = await Promise.all([
+      db
+        .collection("persona_tcake")
+        .doc(String(codigoPer))
+        .get(),
 
-    if (!personaDoc.exists) {
+      db
+        .collection("perfiles_tcake")
+        .doc(String(codigoPerfil))
+        .get(),
+    ]);
+
+    if (!personaDoc.exists || !perfilDoc.exists) {
       return accesoDenegado();
     }
 
     const persona = personaDoc.data();
 
+    const perfil = perfilDoc.data();
+
     if (
       persona.codigo_per !== codigoPer ||
-      persona.uid !== credencial.uid ||
       persona.estado !== 0 ||
-      persona.fec_hasta !== null
+      persona.fec_hasta !== null ||
+      perfil.codigo_per !== codigoPer ||
+      perfil.codigo_perfil !== codigoPerfil ||
+      perfil.uid !== credencial.uid ||
+      perfil.estado !== 0 ||
+      perfil.fec_hasta !== null ||
+      ![0, 1, 2, 3].includes(perfil.codigo_rol)
     ) {
       return accesoDenegado();
     }
 
     const rolDoc = await db
       .collection("roles_tcake")
-      .doc(String(persona.codigo_rol))
+      .doc(String(perfil.codigo_rol))
       .get();
 
     if (!rolDoc.exists) {
@@ -102,11 +129,13 @@ export async function handler(event) {
 
     return responder(200, {
       perfil: {
-        codigo_per: persona.codigo_per,
+        codigo_per: codigoPer,
+        codigo_perfil: codigoPerfil,
         nombre: persona.nombre,
         apellido: persona.apellido,
-        alias: persona.alias,
-        codigo_rol: persona.codigo_rol,
+        mail: persona.mail,
+        alias: perfil.alias,
+        codigo_rol: perfil.codigo_rol,
         descripcion_rol: rolDoc.data().descripcion,
       },
     });
