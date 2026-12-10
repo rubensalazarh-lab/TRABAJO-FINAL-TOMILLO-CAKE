@@ -33,8 +33,8 @@ function formatearFecha(fecha) {
 }
 
 function mostrarEstado(estado) {
-  if (estado === 0) return "Vigente";
-  if (estado === 1) return "Baja";
+  if (estado === 0) return "ACTIVO";
+  if (estado === 1) return "BAJA";
 
   return "—";
 }
@@ -667,7 +667,7 @@ function BuscadorPersonas({
               disabled={cargando}
             />
 
-            Solo vigentes
+            Solo activos
           </label>
 
           <button
